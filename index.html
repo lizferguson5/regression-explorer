@@ -580,7 +580,7 @@ header p{padding-bottom:0}
             <div class="pat-desc">Points curve up at both ends (or down). The relationship is curved, so use a curved model (Step 4).</div>
           </div>
           <div class="pat bad">
-            <div class="pat-title bad">&#10007; Fan shape — heteroscedasticity</div>
+            <div class="pat-title bad">&#10007; Heteroskedasticity — fan shape</div>
             <div class="pat-chart"><canvas id="pat2"></canvas></div>
             <div class="pat-desc">Points spread out more and more from left to right. The variance is not constant (Step 4).</div>
           </div>
@@ -603,7 +603,7 @@ header p{padding-bottom:0}
           <tr><td>Curve: accelerating rise</td><td>Nonlinear regression: power curve <code>y = a·x^b</code> (allometry) or exponential <code>y = a·e^(bx)</code> (growth)</td><td>Log–log (<code>log y</code> vs <code>log x</code>) for a power law; <code>log y</code> vs x for exponential</td></tr>
           <tr><td>Curve: saturating rise</td><td>Michaelis–Menten <code>y = Vmax·x/(K + x)</code> or asymptotic exponential <code>y = A(1 − e^(−kx))</code>; quadratic if it peaks</td><td>y vs <code>log x</code> (or <code>√x</code>)</td></tr>
           <tr><td>Curve: decay / decline</td><td>Exponential decay <code>y = a·e^(−kx)</code> or negative power curve <code>y = a·x^(−b)</code></td><td><code>log y</code> vs x, or log–log</td></tr>
-          <tr><td>Fan: spread grows with y</td><td>Counts → Poisson / negative-binomial GLM. Positive continuous → gamma GLM (log link). Otherwise → weighted least squares</td><td>Counts → <code>√y</code>; positive continuous → <code>log y</code></td></tr>
+          <tr><td>Heteroskedasticity (fan): spread grows with y</td><td>Counts → Poisson / negative-binomial GLM. Positive continuous → gamma GLM (log link). Otherwise → weighted least squares</td><td>Counts → <code>√y</code>; positive continuous → <code>log y</code></td></tr>
           <tr><td>Non-normal residuals</td><td>Nonparametric: Spearman’s rank correlation + Theil–Sen slope (or a gamma GLM for skewed positive data)</td><td>Right skew → <code>log y</code> or <code>√y</code>; left skew → reflect then log</td></tr>
           <tr><td>Outlier / influential point</td><td>Check for errors, then robust regression (Theil–Sen or M-estimation, <code>MASS::rlm</code>)</td><td>Not recommended for a single point — fit with and without it and report both</td></tr>
         </tbody>
@@ -649,9 +649,9 @@ header p{padding-bottom:0}
           <div class="sl"><label for="simC">Curvature <output id="simCv"></output></label>
             <input type="range" id="simC" min="-1" max="1" step="0.05" value="0">
             <div class="sl-help">Bends the true relationship. Watch the residual plot curve.</div></div>
-          <div class="sl"><label for="simH">Unequal spread (fan) <output id="simHv"></output></label>
+          <div class="sl"><label for="simH">Heteroskedasticity (fan shape) <output id="simHv"></output></label>
             <input type="range" id="simH" min="0" max="1" step="0.05" value="0">
-            <div class="sl-help">Makes the scatter grow with x (heteroscedasticity).</div></div>
+            <div class="sl-help">Makes the scatter grow with x — unequal spread.</div></div>
           <div class="sl"><label for="simE">Shape of the errors</label>
             <select id="simE">
               <option value="normal">Normal (bell-shaped)</option>
@@ -678,7 +678,7 @@ header p{padding-bottom:0}
           <button type="button" class="btn" data-p="none">No relationship</button>
           <button type="button" class="btn" data-p="small">Tiny sample</button>
           <button type="button" class="btn" data-p="curve">Curved</button>
-          <button type="button" class="btn" data-p="fan">Fan shape</button>
+          <button type="button" class="btn" data-p="fan">Heteroskedasticity (fan)</button>
           <button type="button" class="btn" data-p="skew">Skewed errors</button>
           <button type="button" class="btn" data-p="lev">Influential outlier</button>
         </div>
@@ -775,11 +775,11 @@ header p{padding-bottom:0}
     <h3>Things to Explore</h3>
     <ul>
       <li><strong>Cricket Chirps</strong> — a clean, well-behaved residual plot. What does "good" look like?</li>
-      <li><strong>Plant Growth</strong> — spot the fan shape in the residual plot. What does heteroscedasticity mean for your predictions?</li>
+      <li><strong>Plant Growth</strong> — spot the fan shape (heteroskedasticity) in the residual plot. What does it mean for your predictions?</li>
       <li><strong>Fish Allometry</strong> — high R² but a curved residual plot. Can you trust the model?</li>
       <li><strong>Residual distribution</strong> — switch between the histogram and Q–Q plot to judge normality.</li>
       <li><strong>Click any data point</strong> to watch the R² decomposition update live.</li>
-      <li><strong>Simulator</strong> — drag the sliders to add noise, curvature, unequal spread, or an outlier and watch the residuals respond.</li>
+      <li><strong>Simulator</strong> — drag the sliders to add noise, curvature, heteroskedasticity, or an outlier and watch the residuals respond.</li>
       <li><strong>Upload Your Class Data</strong> — paste or upload your own measurements and step through the full analysis.</li>
     </ul>
   </div>
@@ -822,7 +822,7 @@ const DS = [
     data:[{x:0,y:5.5},{x:0,y:8.7},{x:0,y:12.1},{x:0,y:7.2},{x:20,y:14.4},{x:20,y:11.8},{x:20,y:10.0},{x:20,y:12.2},{x:40,y:15.2},{x:40,y:12.6},{x:40,y:17.2},{x:40,y:10.9},{x:60,y:22.0},{x:60,y:23.4},{x:60,y:22.0},{x:60,y:16.0},{x:80,y:32.0},{x:80,y:35.2},{x:80,y:20.6},{x:80,y:29.5},{x:100,y:40.7},{x:100,y:23.5},{x:100,y:13.4},{x:100,y:20.6},{x:120,y:22.0},{x:120,y:33.2},{x:120,y:22.8},{x:120,y:26.9},{x:140,y:43.7},{x:140,y:31.2},{x:140,y:41.6},{x:140,y:35.7}],
     interp:(a,b)=>`Each <strong>1 mg/L increase</strong> in nitrogen predicts <strong>${b.toFixed(3)} cm of additional height</strong>. The y-intercept (${a.toFixed(2)} cm) is the predicted height with no added nitrogen — 0 mg/L was one of the treatments, so here the intercept is meaningful.`,
     residClass:'warn',
-    residText:'⚠ Fan shape: the residuals spread out as the fitted values get larger (unequal variance). Fixes are in Step 4.'
+    residText:'⚠ Heteroskedasticity (fan shape): the residuals spread out as the fitted values get larger, so the variance is not constant. Fixes are in Step 4.'
   },
   {
     key:'fish',
@@ -1321,7 +1321,7 @@ function updateUI(reg,ds,dg){
   $('qsR2').textContent=reg.r2.toFixed(3);
   $('qsP').textContent=reg.p<0.001?'<0.001':reg.p.toFixed(3);
   $('qsN').textContent=reg.n;
-  const fl=[dg.linBad&&'curvature',dg.hetBad&&'unequal spread',dg.normBad&&'non-normal residuals',dg.outBad&&'outlier/influential point'].filter(Boolean);
+  const fl=[dg.linBad&&'curvature',dg.hetBad&&'heteroskedasticity',dg.normBad&&'non-normal residuals',dg.outBad&&'outlier/influential point'].filter(Boolean);
   $('qsFlags').innerHTML=dg.perfect?'Perfect fit — all residuals are zero.':fl.length?'<span class="w">\u26a0 Assumption checks flag: '+fl.join(', ')+'</span>':'\u2713 No assumption problems detected';
 
   const rn=document.getElementById('residNote');
@@ -1336,7 +1336,7 @@ function autoResidText(dg){
   if(dg.perfect)return{cls:'ok',html:'All points fall exactly on the line. Real biological data almost never do this — double-check the data entry.'};
   const issues=[];
   if(dg.linBad)issues.push(`⚠ <strong>Curve:</strong> the residuals make a ${dg.lin.shape} pattern, so a straight line is the wrong shape.`);
-  if(dg.hetBad)issues.push(`⚠ <strong>Fan shape:</strong> the spread of the residuals ${dg.het.dir} as the fitted values get larger.`);
+  if(dg.hetBad)issues.push(`⚠ <strong>Heteroskedasticity (fan shape):</strong> the spread of the residuals ${dg.het.dir} as the fitted values get larger.`);
   if(dg.outBad)issues.push(`⚠ <strong>Outlier:</strong> ${dg.outliers.length} point${dg.outliers.length>1?'s are':' is'} far from the line (outlined in black). Check for data-entry errors.`);
   if(dg.normBad)issues.push(`⚠ <strong>Non-normal residuals:</strong> see the histogram in Step 4.`);
   if(!issues.length)return{cls:'ok',html:'✓ A random, even band around zero — a straight line fits these data.'};
@@ -1390,13 +1390,13 @@ function remedies(ds,reg,dg){
       A=`<p>Use <strong>weighted least squares</strong> so points with more scatter count for less:<br>${c('nlme::gls(y ~ x, weights = varPower())')} or ${c('lm(y ~ x, weights = 1/fitted_variance)')}.</p><p>Or keep the ordinary fit but report <strong>robust (sandwich) standard errors</strong> for the slope test.</p>`;
       B=`<p>Because ${Y} includes zero or negative values, a log can't be applied directly. Transformation isn't a good fit here, so use Option A.</p>`;
     }
-    out.push({t:'Unequal spread (constant variance failed)',what:`The scatter of the residuals ${dg.het.dir} as the fitted values increase.`,html:opt(A,B)});
+    out.push({t:'Heteroskedasticity (unequal spread)',what:`The scatter of the residuals ${dg.het.dir} as the fitted values increase.`,html:opt(A,B)});
   }
   if(dg.normBad){
     const right=dg.skew>=0;
     const A=`<p>Use a <strong>nonparametric (rank-based) approach</strong>:</p><ul><li><strong>Spearman’s rank correlation</strong> tests for a consistent increasing or decreasing association without assuming normality: ${c('cor.test(x, y, method = "spearman")')}</li><li><strong>Theil–Sen regression</strong> estimates the slope as the median of all pairwise slopes, and is resistant to skew and outliers: ${c('mblm::mblm(y ~ x)')}</li></ul>`+(yPos&&right?`<p>For a positive, right-skewed response, a <strong>gamma GLM</strong> is a parametric alternative: ${c('glm(y ~ x, family = Gamma(link = "log"))')}.</p>`:'');
     const B=right?`<p><strong>Right-skewed residuals:</strong> regress ${c('log(y)')} on x for strong skew, or ${c('sqrt(y)')} for moderate skew.</p>`+logWarn(Y,yPos):`<p><strong>Left-skewed residuals:</strong> reflect and log-transform, regressing ${c('log(max(y) + 1 − y)')} on x, or try ${c('y²')}. Note that reflecting reverses the direction of the slope.</p>`;
-    out.push({t:'Non-normal residuals',what:`Residuals are ${right?'right':'left'}-skewed or otherwise non-normal. With large samples (roughly n > 30), the slope test is fairly robust to this, so fix curvature and unequal spread first.`,html:opt(A,B)});
+    out.push({t:'Non-normal residuals',what:`Residuals are ${right?'right':'left'}-skewed or otherwise non-normal. With large samples (roughly n > 30), the slope test is fairly robust to this, so fix curvature and heteroskedasticity first.`,html:opt(A,B)});
   }
   if(dg.outBad){
     const A=`<p><strong>First, check the data.</strong> Is it a typo, a unit error, or a measurement problem? Correct genuine errors. Never delete a point just because it doesn’t fit.</p><p>If the value is real, use <strong>robust regression</strong>, which down-weights extreme points instead of letting them drag the line: Theil–Sen ${c('mblm::mblm(y ~ x)')} or an M-estimator ${c('MASS::rlm(y ~ x)')}.</p>`;
@@ -1422,7 +1422,7 @@ function renderDiag(ds,dg){
   else{
     if(dg.lin)item(dg.linBad?'warn':'ok','Linearity',dg.linBad?`Residuals follow a ${dg.lin.shape} curve. Quadratic-trend test: <code>t(${dg.lin.df}) = ${dg.lin.t.toFixed(2)}, p ${pStr(dg.lin.p)}</code>.`:`No significant curve in the residuals. Quadratic-trend test: <code>p ${pStr(dg.lin.p)}</code>.`);
     else item('info','Linearity','Need at least 5 points to test — judge from the residual plot.');
-    if(dg.het)item(dg.hetBad?'warn':'ok','Constant variance',dg.hetBad?`Residual size ${dg.het.dir} with ŷ (fan shape). Glejser test: <code>t(${dg.het.df}) = ${dg.het.t.toFixed(2)}, p ${pStr(dg.het.p)}</code>.`:`Spread looks roughly even across ŷ. Glejser test: <code>p ${pStr(dg.het.p)}</code>.`);
+    if(dg.het)item(dg.hetBad?'warn':'ok',dg.hetBad?'Constant variance — heteroskedasticity found':'Constant variance (no heteroskedasticity)',dg.hetBad?`Residual size ${dg.het.dir} with ŷ (fan shape). Glejser test: <code>t(${dg.het.df}) = ${dg.het.t.toFixed(2)}, p ${pStr(dg.het.p)}</code>.`:`Spread looks roughly even across ŷ. Glejser test: <code>p ${pStr(dg.het.p)}</code>.`);
     else item('info','Constant variance','Need at least 5 points to test — judge from the residual plot.');
     if(dg.norm)item(dg.normBad?'warn':'ok','Normality of residuals',dg.normBad?`Residuals depart from a normal distribution${Math.abs(dg.skew)>0.5?(dg.skew>0?' (right-skewed)':' (left-skewed)'):''}. Shapiro–Wilk: <code>W = ${dg.norm.W.toFixed(3)}, p ${pStr(dg.norm.p)}</code>.`:`Consistent with a normal distribution. Shapiro–Wilk: <code>W = ${dg.norm.W.toFixed(3)}, p ${pStr(dg.norm.p)}</code>.`);
     else item('info','Normality of residuals','Need at least 4 points to test.');
@@ -1453,7 +1453,7 @@ const STEPS=[
      <p><strong>Intercept (a = ${sig(R.a,4)}):</strong> predicted ${esc(D.yName)} when ${esc(D.xName)} = 0. ${zeroIn?'0 is inside your data, so this can be interpreted.':'0 is <em>outside</em> your data, so don’t interpret it biologically (extrapolation).'}</p>
      <p>Only use the line to predict within the range of x you measured.</p>`;}},
   null,
-  {html:(R,D,G)=>`<p>Linear regression assumes:</p><ol style="margin:0 0 .5rem 1.2rem"><li><strong>Linearity</strong> — no curve in the residual plot (Step 1).</li><li><strong>Equal spread</strong> — no fan shape in the residual plot.</li><li><strong>Normal residuals</strong> — a rough bell shape in the histogram, or points near the line in the Q–Q plot.</li><li><strong>Independence</strong> — each observation is from a separate individual or trial (a study-design question).</li></ol><p>Also watch for <strong>outliers</strong>. If a check fails, open the matching item in <em>What to do if an assumption fails</em>.</p>`},
+  {html:(R,D,G)=>`<p>Linear regression assumes:</p><ol style="margin:0 0 .5rem 1.2rem"><li><strong>Linearity</strong> — no curve in the residual plot (Step 1).</li><li><strong>Equal spread</strong> — no fan shape in the residual plot. A fan shape is called <strong>heteroskedasticity</strong>.</li><li><strong>Normal residuals</strong> — a rough bell shape in the histogram, or points near the line in the Q–Q plot.</li><li><strong>Independence</strong> — each observation is from a separate individual or trial (a study-design question).</li></ol><p>Also watch for <strong>outliers</strong>. If a check fails, open the matching item in <em>What to do if an assumption fails</em>.</p>`},
   {html:(R,D,G)=>{
      const bad=G.linBad||G.hetBad||G.outBad;
      return `<p><strong>The question:</strong> is the true slope different from zero? (H₀: slope = 0, meaning x does not predict y.)</p>
@@ -1467,8 +1467,8 @@ function writeUp(R,D,G){
   let s=`A simple linear regression was used to test whether ${D.xName} predicts ${D.yName} (n = ${R.n}). `;
   s+=R.p<0.05?`${cap(D.xName)} was a significant predictor of ${D.yName}`:`${cap(D.xName)} was not a significant predictor of ${D.yName}`;
   s+=` (b = ${sig(R.b,3)} ${D.yUnit} per ${D.xUnit}, 95% CI [${sig(lo,3)}, ${sig(hi,3)}], t(${R.df}) = ${R.tstat.toFixed(2)}, p ${pStr(R.p)}), explaining ${(R.r2*100).toFixed(1)}% of the variation (R² = ${R.r2.toFixed(2)}). `;
-  const probs=[G.linBad&&'a curved pattern (non-linearity)',G.hetBad&&'non-constant variance',G.normBad&&'non-normal residuals',G.outBad&&'influential or outlying observations'].filter(Boolean);
-  s+=probs.length?`However, residual diagnostics revealed ${probs.length>1?probs.slice(0,-1).join(', ')+' and '+probs.slice(-1):probs[0]}, so these results should be interpreted with caution and an alternative model (e.g. nonlinear regression, a GLM, or a transformation) considered.`:'Residual diagnostics showed no evidence of non-linearity, non-constant variance, or non-normality.';
+  const probs=[G.linBad&&'a curved pattern (non-linearity)',G.hetBad&&'heteroskedasticity (non-constant variance)',G.normBad&&'non-normal residuals',G.outBad&&'influential or outlying observations'].filter(Boolean);
+  s+=probs.length?`However, residual diagnostics revealed ${probs.length>1?probs.slice(0,-1).join(', ')+' and '+probs.slice(-1):probs[0]}, so these results should be interpreted with caution and an alternative model (e.g. nonlinear regression, a GLM, or a transformation) considered.`:'Residual diagnostics showed no evidence of non-linearity, heteroskedasticity, or non-normality.';
   return esc(s);
 }
 function copyWriteup(btn){
@@ -1482,7 +1482,7 @@ function renderWalk(){
   const R_=currentReg,D=currentDs,G=currentDiag;
   [1,2,4,5].forEach(i=>{const el=document.getElementById('guide'+i);if(el&&STEPS[i-1])el.innerHTML=STEPS[i-1].html(R_,D,G);});
   // takeaways
-  const probs=[G.linBad&&'a curve',G.hetBad&&'a fan shape (unequal spread)',G.normBad&&'non-normal residuals',G.outBad&&'an outlier'].filter(Boolean);
+  const probs=[G.linBad&&'a curve',G.hetBad&&'heteroskedasticity (a fan shape)',G.normBad&&'non-normal residuals',G.outBad&&'an outlier'].filter(Boolean);
   const dir=R_.b>0?'increase':'decrease';
   const resV=G.perfect?'All points sit exactly on the line.':(G.linBad||G.hetBad||G.outBad)?`<span class="warn">⚠ The residuals show a pattern</span> — see Step 4.`:'<span class="ok">✓ The residuals look like a random band</span> — a straight line fits.';
   $('take1').innerHTML=`${cap(esc(D.yName))} tends to ${dir} as ${esc(D.xName)} increases. ${resV}`;
@@ -1841,7 +1841,7 @@ function simTipText(P,reg,dg){
   else if(P.b===0)t.push(`There is no true relationship. R² = ${reg.r2.toFixed(3)} is only chance, and p = ${reg.p.toFixed(3)} — expect p < 0.05 in about 1 of every 20 new samples.`);
   else t.push(`R² = ${reg.r2.toFixed(3)}. Increase the noise and watch R² fall while the true slope stays the same.`);
   if(P.c)t.push(`Curvature: the residual plot shows a ${P.c>0?'U':'∩'} shape${dg.linBad?' (detected by the linearity test)':' (not yet significant — try more curvature or a larger n)'}.`);
-  if(P.h)t.push(`Unequal spread: the residual plot fans out to the right${dg.hetBad?' (detected by the constant-variance test)':' (not yet significant — try a larger n)'}.`);
+  if(P.h)t.push(`Heteroskedasticity: the residual plot fans out to the right${dg.hetBad?' (detected by the constant-variance test)':' (not yet significant — try a larger n)'}.`);
   if(P.e!=='normal')t.push(`Non-normal errors: look at the histogram and Q–Q plot${dg.normBad?' — Shapiro–Wilk detects it':' — with this n the test may not detect it yet'}.`);
   if(P.o!=='none')t.push(P.o==='lev'?'The outlier sits far beyond the other x values (high leverage), so it can drag the whole line toward itself. Compare the green fitted line with the blue true line.':'An outlier in the middle of the x range mostly inflates the noise (SE) but barely moves the slope.');
   if(P.n<12)t.push('With so few points, the slope is imprecise and the assumption tests have little power. Draw new samples and watch how much the line jumps around.');

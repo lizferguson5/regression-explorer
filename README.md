@@ -31,7 +31,7 @@ No statistics software, installation, or account is required. The tool runs in a
 | Dataset | Biological Context | Key Lesson |
 |---|---|---|
 | 🦗 **Cricket Chirps** | Chirp rate vs. temperature in the snowy tree cricket *Oecanthus fultoni* (n = 28) | A well-behaved residual plot — what "good" looks like |
-| 🌱 **Plant Growth** | Shoot height vs. nitrogen in *Arabidopsis thaliana* (8 levels × 4 plants) | Heteroscedasticity — variance grows with the predictor |
+| 🌱 **Plant Growth** | Shoot height vs. nitrogen in *Arabidopsis thaliana* (8 levels × 4 plants) | Heteroskedasticity — variance grows with the predictor |
 | 🐟 **Fish Allometry** | Body weight vs. length in bluegill sunfish (n = 36) | High R² but a curved residual plot — the model is wrong |
 | 🎛️ **Simulator** | Data students generate with sliders | See how noise, curvature, unequal spread, error shape, and outliers change the fit and the residuals |
 | 📋 **Your Class Data** | Anything your class measures | Apply the full workflow to real data you collected |
@@ -90,7 +90,7 @@ Click **Load example** to see a sample hand-span vs. height class dataset.
 
 **Start with Cricket Chirps.** The residual plot shows points scattered randomly above and below zero with constant spread throughout the range — the benchmark for a well-fitting linear model. Notice that R² is about 0.77, not 0.99. In ecology, that is realistic and meaningful: temperature drives chirp rate, but individual variation and other conditions play a role too.
 
-**Switch to Plant Growth.** The trend looks convincing in the scatter plot, but the residual plot fans out as nitrogen increases — heteroscedasticity. Predictions at high nitrogen are far less reliable than at low nitrogen. Ask: would you report a prediction at 140 mg/L with the same confidence as one at 10 mg/L?
+**Switch to Plant Growth.** The trend looks convincing in the scatter plot, but the residual plot fans out as nitrogen increases — heteroskedasticity. Predictions at high nitrogen are far less reliable than at low nitrogen. Ask: would you report a prediction at 140 mg/L with the same confidence as one at 10 mg/L?
 
 **Open Fish Allometry.** R² is high and p is tiny — on paper this looks like an excellent model. But the residual plot shows a clear U-shaped arc: small and large fish are under-predicted while mid-sized fish are over-predicted. Fish weight scales with roughly the *cube* of length (W ∝ L³), so a straight line is the wrong shape; a nonlinear power-curve model (or, alternatively, a log–log regression) fits properly. The straight line even predicts *negative* weights for the smallest fish. This dataset is the central argument for why residual plots are non-negotiable.
 
@@ -109,7 +109,7 @@ A ready-to-use **[student worksheet](worksheets/BioReg_Student_Worksheet.docx)**
 | Part | Questions | What students do |
 |---|---|---|
 | A · Rubber Band Lab | 1–2 | Choose one of two options: **Option 1** — launch two rubber bands at five pull lengths; **Option 2** — launch five bands of different widths at one pull length. Calculate the correlation (r) in Excel or Google Sheets; if it is moderate to strong, upload the data to the Explorer, then screenshot and interpret the regression — including whether the experiment supports cause and effect (Option 2 adds a discussion of confounding, since bands differ in more than width) |
-| B · Example Datasets | 3–8 | Read a good residual plot; interpret the slope; spot unequal spread and choose a fix; see why a high R² isn't enough |
+| B · Example Datasets | 3–8 | Read a good residual plot; interpret the slope; spot heteroskedasticity and choose a fix; see why a high R² isn't enough |
 | C · Simulator | 9–10 | See how noise affects R² but not the slope, and how one outlier can change the slope |
 
 **Time:** about 35 minutes for the lab and Questions 1–2, plus about 30 minutes for Questions 3–10. **Materials for the lab:** rubber bands (two sizes for Option 1, or five different widths for Option 2), a ruler, a tape measure, masking tape, and safety glasses.
