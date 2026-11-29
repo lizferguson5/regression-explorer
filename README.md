@@ -104,17 +104,25 @@ Click **Load example** to see a sample hand-span vs. height class dataset.
 
 ## Classroom Worksheet: Correlation & Regression Lab
 
-A ready-to-use **[student worksheet](worksheets/BioReg_Student_Worksheet.docx)** (Word, 6 pages) combines a hands-on **rubber band launch lab** with the Regression Explorer. It has ten short questions. Each one gives exact click-by-click steps, a small table to record values, and a simple question to answer. It is written for introductory biology students.
+A ready-to-use **[student worksheet](worksheets/BioReg_Student_Worksheet.docx)** (Word, 7 pages) combines a hands-on **rubber band launch lab** with the Regression Explorer. It has ten short questions. Each one gives exact click-by-click steps, a small table to record values, and a simple question to answer. It is written for introductory biology students.
 
 | Part | Questions | What students do |
 |---|---|---|
-| A · Rubber Band Lab | 1–2 | Launch two rubber bands at five pull lengths. Calculate the correlation (r) in Excel or Google Sheets; if it is moderate to strong, upload the data to the Explorer, then screenshot and interpret the regression — including whether this experiment supports cause and effect |
+| A · Rubber Band Lab | 1–2 | Choose one of two options: **Option 1** — launch two rubber bands at five pull lengths; **Option 2** — launch five bands of different widths at one pull length. Calculate the correlation (r) in Excel or Google Sheets; if it is moderate to strong, upload the data to the Explorer, then screenshot and interpret the regression — including whether the experiment supports cause and effect (Option 2 adds a discussion of confounding, since bands differ in more than width) |
 | B · Example Datasets | 3–8 | Read a good residual plot; interpret the slope; spot unequal spread and choose a fix; see why a high R² isn't enough |
 | C · Simulator | 9–10 | See how noise affects R² but not the slope, and how one outlier can change the slope |
 
-**Time:** about 35 minutes for the lab and Questions 1–2, plus about 30 minutes for Questions 3–10. **Materials for the lab:** rubber bands of two sizes, a ruler, a tape measure, masking tape, and safety glasses.
+**Time:** about 35 minutes for the lab and Questions 1–2, plus about 30 minutes for Questions 3–10. **Materials for the lab:** rubber bands (two sizes for Option 1, or five different widths for Option 2), a ruler, a tape measure, masking tape, and safety glasses.
 
-The worksheet is an editable Word file, so you can adapt it to your course. An **answer key** and a **Canvas-ready version** (each question in a copy-and-paste box) are available to instructors on request. Every student sees the same numbers in Parts B and C, because the example datasets are fixed and the Simulator scenario buttons always load the same sample.
+### Files in the [`worksheets`](worksheets/) folder
+
+| File | For | What it is |
+|---|---|---|
+| [BioReg_Student_Worksheet.docx](worksheets/BioReg_Student_Worksheet.docx) | Students | Printable worksheet: lab instructions for both options, data sheets, and Questions 1–10 with space to answer |
+| [BioReg_Lab_Canvas_Questions.docx](worksheets/BioReg_Lab_Canvas_Questions.docx) | Instructors | The same lab and questions formatted for Canvas. Each part is in a green copy-and-paste box (a Lab Overview page plus one box per question), with a suggested question type and points listed above each box (35 points total) |
+| [BioReg_Lab_Answer_Key.docx](worksheets/BioReg_Lab_Answer_Key.docx) | Instructors | Expected answers for all ten questions. Parts B and C have exact values; Part A gives expected patterns, because results depend on each group's rubber band data |
+
+All three are editable Word files, so you can adapt them to your course. Every student sees the same numbers in Parts B and C, because the example datasets are fixed and the Simulator scenario buttons always load the same sample.
 
 ---
 
