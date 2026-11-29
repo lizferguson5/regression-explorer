@@ -336,6 +336,34 @@ header p{padding-bottom:0}
 .fix-table td:first-child{font-weight:700;color:var(--red);width:18%}
 .fix-table td:nth-child(2){background:#f8fcf9}
 .fix-table td:nth-child(3){background:#fdfbf6}
+
+/* CONDENSED v4 */
+.takeaway{font-size:.98rem;margin:-.2rem 0 .9rem 2.8rem;color:var(--ink);line-height:1.5}
+.takeaway .ok{color:var(--forest-mid);font-weight:700}
+.takeaway .warn{color:var(--red);font-weight:700}
+@media(max-width:700px){.takeaway{margin-left:0}}
+.guide-box summary{color:var(--forest-mid)}
+.guide-box{border-left-color:var(--forest-lt)}
+.r2-steps{display:flex;flex-direction:column;gap:.6rem;margin-bottom:.4rem}
+.r2-step{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;line-height:1.55}
+.r2-dot{width:1.6rem;height:1.6rem;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0;margin-top:.05rem}
+.r2-num{font-family:var(--fm);font-size:.84rem;background:#f3f0e8;border-radius:4px;padding:0 .35rem;white-space:nowrap}
+#cardR2 .ss-bar-section{padding:.6rem 0 .3rem}
+.r2-plain{font-size:.92rem;line-height:1.6;background:#f0f7f3;border-left:3px solid var(--forest-lt);border-radius:0 6px 6px 0;padding:.6rem .85rem;margin-top:.4rem}
+.sub-details{border-top:1px solid var(--border)}
+.sub-details>summary{cursor:pointer;padding:.65rem 1.2rem;font-size:.86rem;font-weight:700;color:var(--forest-mid);list-style:none}
+.sub-details>summary::-webkit-details-marker,.ref-details>summary::-webkit-details-marker,.fix-item>summary::-webkit-details-marker{display:none}
+.sub-details>summary::before,.ref-details>summary::before,.fix-item>summary::before{content:'\25B8  ';font-size:.8rem}
+.sub-details[open]>summary::before,.ref-details[open]>summary::before,.fix-item[open]>summary::before{content:'\25BE  '}
+.sub-details>summary:hover{background:#f6faf7}
+.ref-details{background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:1rem;overflow:hidden}
+.ref-details>summary{cursor:pointer;padding:.85rem 1.2rem;font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--forest);list-style:none}
+.ref-details>.card{border:none;border-top:1px solid var(--border);border-radius:0;margin:0}
+.fix-item{border:1px solid #f0d3cb;border-radius:10px;margin-bottom:.7rem;background:#fffaf8}
+.fix-item>summary{cursor:pointer;padding:.65rem .9rem;list-style:none;font-weight:700;color:var(--red);font-size:.95rem}
+.fix-item>summary span{font-weight:400;color:var(--muted);font-size:.84rem}
+.fix-item>.fix-inner{padding:0 .9rem .8rem}
+.key-stats .stat-block:nth-child(3){grid-column:auto}
 </style>
 </head>
 <body>
@@ -360,7 +388,7 @@ header p{padding-bottom:0}
     <span class="tabs-label">Your data</span>
     <button class="tab class-tab" data-ds="custom">&#128203; Upload Your Class Data</button>
   </div>
-  <div class="stepnav" id="stepnav"><a href="#sec1" data-sec="sec1"><b>1</b> Data &amp; residuals</a><a href="#sec2" data-sec="sec2"><b>2</b> Equation</a><a href="#sec3" data-sec="sec3"><b>3</b> R&#178;</a><a href="#sec4" data-sec="sec4"><b>4</b> Assumptions</a><a href="#sec5" data-sec="sec5"><b>5</b> Statistics</a><a href="#sec6" data-sec="sec6"><b>6</b> Conclusion</a><a href="#sec7" data-sec="sec7"><b>7</b> Residual guide</a></div>
+  <div class="stepnav" id="stepnav"><a href="#sec1" data-sec="sec1"><b>1</b> Data &amp; residuals</a><a href="#sec2" data-sec="sec2"><b>2</b> Regression line</a><a href="#sec3" data-sec="sec3"><b>3</b> R&#178;</a><a href="#sec4" data-sec="sec4"><b>4</b> Assumptions</a><a href="#sec5" data-sec="sec5"><b>5</b> Slope test</a><a href="#sec6" data-sec="sec6"><b>6</b> Conclusion</a><a href="#sec7" data-sec="sec7"><b>7</b> Reference</a></div>
 </nav>
 
 <div class="app">
@@ -371,7 +399,8 @@ header p{padding-bottom:0}
     <div id="analysis">
 
 <section class="step-sec" id="sec1">
-  <div class="sec-head"><span class="sec-num">1</span><h2>Look at the data, the line &amp; the residuals</h2></div>
+  <div class="sec-head"><span class="sec-num">1</span><h2>Look at the data and the residuals</h2></div>
+  <p class="takeaway" id="take1"></p>
   <div class="plots-row">
 <div class="card" id="cardScatter">
       <div class="card-head">
@@ -411,27 +440,27 @@ header p{padding-bottom:0}
       <div class="resid-note" id="residNote"></div>
     </div>
   </div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide1"></div></details>
-  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec2">Next: The regression equation &#8595;</button></div>
+  <details class="guide-box"><summary>&#128161; Explain this step</summary><div class="walk-text" id="guide1"></div></details>
+  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec2">Next: The regression line &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec2">
-  <div class="sec-head"><span class="sec-num">2</span><h2>The regression equation</h2></div>
+  <div class="sec-head"><span class="sec-num">2</span><h2>The regression line</h2></div>
+  <p class="takeaway" id="take2"></p>
   <div class="card eq-card" id="cardEq"><div class="eq-display">&#375; = <span id="eqA">&#8212;</span> <span id="eqB">&#8212;</span>x</div>
       <div class="eq-interp" id="eqInterp"></div>
     </div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide2"></div></details>
-  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec3">Next: Partition the variation (R&#178;) &#8595;</button></div>
+  <details class="guide-box"><summary>&#128161; Explain this step</summary><div class="walk-text" id="guide2"></div></details>
+  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec3">Next: How much does the line explain? &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec3">
-  <div class="sec-head"><span class="sec-num">3</span><h2>Partition the variation (R&#178;)</h2></div>
-<div class="card" id="cardR2">
-      <div class="card-head">
-        <h2>R&#178; Decomposition</h2>
-        <span class="sub">Click any point on the scatter plot above &#8593;</span>
-      </div>
-      <p class="r2-hint">For the highlighted point: <span style="color:#1a5f8a;font-weight:600">SST</span> = total deviation from &#563; &nbsp;|&nbsp; <span style="color:#2d6a4f;font-weight:600">SSR</span> = portion explained by regression &nbsp;|&nbsp; <span style="color:#b73c2a;font-weight:600">SSE</span> = leftover residual. Summed (squared) over all points: SST = SSR + SSE.</p>
-      <div class="r2-canvas-wrap" id="r2Wrap">
-        <canvas id="r2Canvas" style="display:block;width:100%"></canvas>
+  <div class="sec-head"><span class="sec-num">3</span><h2>How much does the line explain? (R&#178;)</h2></div>
+  <p class="takeaway" id="take3"></p>
+  <div class="card" id="cardR2">
+    <div class="card-body">
+      <div class="r2-steps">
+        <div class="r2-step"><span class="r2-dot" style="background:#1a5f8a">1</span><div><strong style="color:#1a5f8a">Total variation (SST)</strong> — If we ignored x and guessed the average y (&#563;) for every point, how far off would we be? <span class="r2-num" id="r2T"></span></div></div>
+        <div class="r2-step"><span class="r2-dot" style="background:#b73c2a">2</span><div><strong style="color:#b73c2a">Unexplained (SSE)</strong> — Using the regression line instead, how far off are we still? These are the residuals. <span class="r2-num" id="r2E"></span></div></div>
+        <div class="r2-step"><span class="r2-dot" style="background:#2d6a4f">3</span><div><strong style="color:#2d6a4f">Explained (SSR)</strong> — The part of the variation the line accounts for: SST &#8722; SSE. <span class="r2-num" id="r2R"></span></div></div>
       </div>
       <div class="ss-bar-section">
         <div class="ss-decomp-bar">
@@ -444,12 +473,18 @@ header p{padding-bottom:0}
         </div>
         <div class="ss-formula" id="r2Formula">R&sup2; = SSR &divide; SST</div>
       </div>
+      <p class="r2-plain" id="r2Plain"></p>
     </div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide3"></div></details>
+    <details class="sub-details" id="r2Details"><summary>See it for one point (then click any point in Step 1)</summary>
+      <p class="r2-hint">For the highlighted point: the <span style="color:#1a5f8a;font-weight:600">blue bracket</span> is its distance from &#563;, split into the <span style="color:#2d6a4f;font-weight:600">green part</span> the line explains and the <span style="color:#b73c2a;font-weight:600">red part</span> left over (its residual).</p>
+      <div class="r2-canvas-wrap" id="r2Wrap"><canvas id="r2Canvas" style="display:block;width:100%"></canvas></div>
+    </details>
+  </div>
   <div class="sec-foot"><button type="button" class="next-btn" data-next="sec4">Next: Check the assumptions &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec4">
   <div class="sec-head"><span class="sec-num">4</span><h2>Check the assumptions</h2></div>
+  <p class="takeaway" id="take4"></p>
   <div class="two-col">
 <div class="card" id="cardDist">
       <div class="card-head">
@@ -467,109 +502,99 @@ header p{padding-bottom:0}
 <div class="card" id="cardDiag">
       <div class="card-head"><h2>Assumption Checks</h2><span class="sub">computed from the residuals</span></div>
       <ul class="diag-list" id="diagList"></ul>
-      <div class="diag-foot">Tests use α = 0.05. With small samples they have little power to detect problems, so always look at the plots too.</div>
+      <div class="diag-foot">Tests use α = 0.05. With small samples, also trust your eyes on the plots.</div>
     </div>
   </div>
   <div class="card fix-card" id="cardFix">
-    <div class="card-head"><h2>&#128295; What to do if an assumption fails</h2><span class="sub">two options for each problem, tailored to these data</span></div>
+    <div class="card-head"><h2>&#128295; What to do if an assumption fails</h2></div>
     <div class="card-body" id="fixBody"></div>
   </div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide4"></div></details>
-  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec5">Next: Model statistics &amp; the slope test &#8595;</button></div>
+  <details class="guide-box"><summary>&#128161; Explain this step</summary><div class="walk-text" id="guide4"></div></details>
+  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec5">Next: Is the slope significant? &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec5">
-  <div class="sec-head"><span class="sec-num">5</span><h2>Model statistics &amp; the slope test</h2></div>
-  <div class="card" id="cardStats"><div class="stats-grid">
+  <div class="sec-head"><span class="sec-num">5</span><h2>Is the slope significant?</h2></div>
+  <p class="takeaway" id="take5"></p>
+  <div class="card" id="cardStats">
+    <div class="stats-grid key-stats">
       <div class="stat-block">
-        <div class="stat-label">R&#178; &#8212; Coefficient of Determination</div>
-        <div class="stat-val" id="statR2">&#8212;</div>
-        <div class="r2bar-bg"><div class="r2bar-fill" id="r2bar" style="width:0%"></div></div>
-        <div class="r2bar-labels"><span>0%</span><span>100%</span></div>
-        <div class="stat-sub" id="statR2Sub"></div>
+        <div class="stat-label">Slope (b) and 95% CI</div>
+        <div class="stat-val" id="statB">&#8212;</div>
+        <div class="stat-sub"><span id="statCI">&#8212;</span> &#8212; <span id="statCISub"></span></div>
       </div>
       <div class="stat-block">
-        <div class="stat-label">Pearson r &#8212; Correlation</div>
-        <div class="stat-val" id="statR">&#8212;</div>
-        <div class="stat-sub" id="statRSub"></div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-label">Sum of Squares Breakdown</div>
-        <table class="ss-table">
-          <thead><tr><th>Source</th><th>SS</th><th>df</th></tr></thead>
-          <tbody>
-            <tr><td>Regression (SSR)</td><td class="hi" id="ssrVal">&#8212;</td><td>1</td></tr>
-            <tr><td>Residual (SSE)</td><td class="hi" id="sseVal">&#8212;</td><td id="sseDf">&#8212;</td></tr>
-            <tr><td>Total (SST)</td><td class="hi" id="sstVal">&#8212;</td><td id="sstDf">&#8212;</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="stat-block">
-        <div class="stat-label">SE of Estimate (s)</div>
-        <div class="stat-val" id="statSE">&#8212;</div>
-        <div class="stat-sub" id="statSESub"></div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-label">p-value (H&#8320;: slope = 0)</div>
-        <div style="display:flex;align-items:baseline;gap:.3rem;flex-wrap:wrap">
-          <div class="stat-val" id="statP">&#8212;</div>
-          <span class="p-badge" id="pBadge">&#8212;</span>
-        </div>
+        <div class="stat-label">p-value for the slope</div>
+        <div style="display:flex;align-items:baseline;gap:.3rem;flex-wrap:wrap"><div class="stat-val" id="statP">&#8212;</div><span class="p-badge" id="pBadge">&#8212;</span></div>
         <div class="stat-sub" id="statPSub"></div>
       </div>
       <div class="stat-block">
-        <div class="stat-label">95% CI for Slope</div>
-        <div class="stat-val" id="statCI">&#8212;</div>
-        <div class="stat-sub" id="statCISub"></div>
+        <div class="stat-label">R&#178;</div>
+        <div class="stat-val" id="statR2">&#8212;</div>
+        <div class="r2bar-bg"><div class="r2bar-fill" id="r2bar" style="width:0%"></div></div>
+        <div class="stat-sub" id="statR2Sub"></div>
       </div>
       <div class="stat-block">
-        <div class="stat-label">Sample Size (n)</div>
-        <div class="stat-val" id="statN">&#8212;</div>
-        <div class="stat-sub">Number of paired observations analysed</div>
+        <div class="stat-label">Correlation (r)</div>
+        <div class="stat-val" id="statR">&#8212;</div>
+        <div class="stat-sub" id="statRSub"></div>
       </div>
-    </div></div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide5"></div></details>
+    </div>
+    <details class="sub-details"><summary>More statistics: sample size, sum of squares, standard error</summary>
+      <div class="stats-grid">
+        <div class="stat-block"><div class="stat-label">Sample size (n)</div><div class="stat-val" id="statN">&#8212;</div><div class="stat-sub">Number of x–y pairs</div></div>
+        <div class="stat-block"><div class="stat-label">Sum of squares</div>
+          <table class="ss-table"><thead><tr><th>Source</th><th>SS</th><th>df</th></tr></thead><tbody>
+            <tr><td>Regression (SSR)</td><td class="hi" id="ssrVal">&#8212;</td><td>1</td></tr>
+            <tr><td>Residual (SSE)</td><td class="hi" id="sseVal">&#8212;</td><td id="sseDf">&#8212;</td></tr>
+            <tr><td>Total (SST)</td><td class="hi" id="sstVal">&#8212;</td><td id="sstDf">&#8212;</td></tr>
+          </tbody></table></div>
+        <div class="stat-block"><div class="stat-label">Standard error of the estimate (s)</div><div class="stat-val" id="statSE">&#8212;</div><div class="stat-sub" id="statSESub"></div></div>
+      </div>
+    </details>
+  </div>
+  <details class="guide-box"><summary>&#128161; Explain this step</summary><div class="walk-text" id="guide5"></div></details>
   <div class="sec-foot"><button type="button" class="next-btn" data-next="sec6">Next: Write your conclusion &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec6">
   <div class="sec-head"><span class="sec-num">6</span><h2>Write your conclusion</h2></div>
+  <p class="takeaway" id="take6"></p>
   <div class="card"><div class="card-body walk-text" id="writeBox"></div></div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide6"></div></details>
-  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec7">Next: Reference: how to read a residual plot &#8595;</button></div>
+  <div class="sec-foot"><button type="button" class="next-btn" data-next="sec7">Next: Reference &#8595;</button></div>
 </section>
 <section class="step-sec" id="sec7">
-  <div class="sec-head"><span class="sec-num">7</span><h2>Reference: how to read a residual plot</h2></div>
+  <div class="sec-head"><span class="sec-num">7</span><h2>Reference: residual patterns &amp; fixes</h2></div>
+  <p class="takeaway" id="take7"></p>
+  <details class="ref-details"><summary>&#128202; Residual-plot examples: what good and bad look like</summary>
 <div class="card" id="guideCard">
       <div class="resid-guide">
-        <h3>How to Read a Residual Plot</h3>
-        <p class="rg-intro"><strong>You must always examine the residual plot</strong> before trusting any linear regression — even when R&#178; looks impressive. R&#178; can be high while the model is fundamentally wrong. The residual plot reveals what R&#178; hides.</p>
+                <p class="rg-intro"><strong>Always check the residual plot</strong> — R&#178; can be high even when a straight line is the wrong model.</p>
         <div class="patterns-grid">
           <div class="pat good">
             <div class="pat-title good">&#10003; Random scatter — model OK</div>
             <div class="pat-chart"><canvas id="pat0"></canvas></div>
-            <div class="pat-desc">A shapeless band centred on zero with about the same spread everywhere. Some points sit well above or below the line — that is normal. The linear model is appropriate.</div>
+            <div class="pat-desc">A shapeless, even band around zero. A straight line fits.</div>
           </div>
           <div class="pat bad">
             <div class="pat-title bad">&#10007; Curved pattern — non-linearity</div>
             <div class="pat-chart"><canvas id="pat1"></canvas></div>
-            <div class="pat-desc">Residuals are mostly positive at both ends and negative in the middle (or the reverse). The true relationship is curved. Preferred fix: a nonlinear model (power, exponential, saturating) or polynomial. Alternative: log-transform x and/or y.</div>
+            <div class="pat-desc">Points curve up at both ends (or down). The relationship is curved, so use a curved model (Step 4).</div>
           </div>
           <div class="pat bad">
             <div class="pat-title bad">&#10007; Fan shape — heteroscedasticity</div>
             <div class="pat-chart"><canvas id="pat2"></canvas></div>
-            <div class="pat-desc">Residuals are tightly bunched at small fitted values and spread out at large ones. Variance is not constant. Preferred fix: a GLM (gamma, Poisson) or weighted regression. Alternative: log- or square-root-transform y.</div>
+            <div class="pat-desc">Points spread out more and more from left to right. The variance is not constant (Step 4).</div>
           </div>
           <div class="pat bad">
             <div class="pat-title bad">&#10007; Outlier</div>
             <div class="pat-chart"><canvas id="pat3"></canvas></div>
-            <div class="pat-desc">One point sits far from all the others. Check it before doing anything else: is it a data-entry error, a measurement problem, or a real biological anomaly?</div>
+            <div class="pat-desc">One point is far from the rest. Check it for a data-entry or measurement error first.</div>
           </div>
-        </div>
-        <div class="rg-verdict">
-          <strong>The golden rule:</strong> Always plot your residuals. A high R&#178; with a curved residual pattern means your model is wrong — it is capturing variance, but with the wrong mathematical form. No single statistic replaces this visual check. The Fish Allometry dataset in this tool demonstrates exactly this problem.
         </div>
       </div>
     </div>
-  <div class="card fix-card">
+  </details>
+  <details class="ref-details" id="refFix"><summary>&#128295; If an assumption fails: two options for each problem</summary>
+<div class="card fix-card">
     <div class="card-head"><h2>&#128295; If an assumption fails: two options</h2><span class="sub">model-based first, transformation second</span></div>
     <div class="card-body" style="overflow-x:auto">
       <table class="fix-table">
@@ -585,7 +610,7 @@ header p{padding-bottom:0}
       </table>
     </div>
   </div>
-  <details class="guide-box" open><summary>&#129517; What to look for in this step</summary><div class="walk-text" id="guide7"></div></details>
+  </details>
   <div class="sec-foot"><button type="button" class="next-btn" data-next="sec1">&#8593; Back to step 1</button></div>
 </section>
     </div>
@@ -785,7 +810,7 @@ const DS = [
     data:[{x:56,y:11},{x:59,y:26},{x:61,y:20},{x:62,y:27},{x:62,y:19},{x:62,y:17},{x:64,y:14},{x:64,y:24},{x:65,y:20},{x:66,y:26},{x:67,y:19},{x:67,y:23},{x:69,y:35},{x:69,y:36},{x:69,y:24},{x:70,y:39},{x:70,y:30},{x:71,y:29},{x:71,y:25},{x:73,y:29},{x:77,y:37},{x:77,y:41},{x:79,y:43},{x:84,y:35},{x:85,y:39},{x:87,y:47},{x:89,y:45},{x:92,y:59}],
     interp:(a,b)=>`For every <strong>1°F increase</strong> in temperature, crickets produce approximately <strong>${b.toFixed(2)} more chirps</strong> per 15 seconds. The intercept (${a.toFixed(1)}) is biologically meaningless — 0°F is far outside the observed range, so never extrapolate there.`,
     residClass:'ok',
-    residText:'PATTERN CHECK: Residuals form a shapeless band around zero — no curve, no funnel, and roughly constant spread across the whole temperature range. Some points sit 8–10 chirps from the line, which is normal biological variation, not a problem. This is what a good residual plot looks like: the linear model is appropriate.'
+    residText:'✓ A random, even band around zero — a straight line fits these data well.'
   },
   {
     key:'plant',
@@ -797,7 +822,7 @@ const DS = [
     data:[{x:0,y:5.5},{x:0,y:8.7},{x:0,y:12.1},{x:0,y:7.2},{x:20,y:14.4},{x:20,y:11.8},{x:20,y:10.0},{x:20,y:12.2},{x:40,y:15.2},{x:40,y:12.6},{x:40,y:17.2},{x:40,y:10.9},{x:60,y:22.0},{x:60,y:23.4},{x:60,y:22.0},{x:60,y:16.0},{x:80,y:32.0},{x:80,y:35.2},{x:80,y:20.6},{x:80,y:29.5},{x:100,y:40.7},{x:100,y:23.5},{x:100,y:13.4},{x:100,y:20.6},{x:120,y:22.0},{x:120,y:33.2},{x:120,y:22.8},{x:120,y:26.9},{x:140,y:43.7},{x:140,y:31.2},{x:140,y:41.6},{x:140,y:35.7}],
     interp:(a,b)=>`Each <strong>1 mg/L increase</strong> in nitrogen predicts <strong>${b.toFixed(3)} cm of additional height</strong>. The y-intercept (${a.toFixed(2)} cm) is the predicted height with no added nitrogen — 0 mg/L was one of the treatments, so here the intercept is meaningful.`,
     residClass:'warn',
-    residText:'PATTERN DETECTED — fan/funnel shape: Residuals are tightly bunched at low fitted values but spread out widely at high fitted values. This is heteroscedasticity — the model error grows with the predictor. Biologically this makes sense: nitrogen-starved plants are uniformly small, while well-fed plants vary with genotype, microenvironment, and other limiting resources. The preferred fix is a model that allows the variance to grow with the mean — a gamma GLM with a log link. Log-transforming height is the alternative (see Step 4).'
+    residText:'⚠ Fan shape: the residuals spread out as the fitted values get larger (unequal variance). Fixes are in Step 4.'
   },
   {
     key:'fish',
@@ -809,7 +834,7 @@ const DS = [
     data:[{x:5.0,y:1.8},{x:5.5,y:2.8},{x:6.1,y:3.8},{x:6.1,y:3.7},{x:6.8,y:5.2},{x:7.0,y:5.0},{x:7.6,y:7.2},{x:7.7,y:6.9},{x:9.1,y:13.3},{x:9.3,y:12.5},{x:9.5,y:13.8},{x:9.6,y:14.1},{x:10.1,y:15.6},{x:10.6,y:21.4},{x:11.2,y:23.2},{x:11.2,y:22.3},{x:11.8,y:26.7},{x:12.0,y:31.0},{x:12.7,y:38.4},{x:13.4,y:34.6},{x:13.4,y:41.8},{x:13.6,y:51.4},{x:14.1,y:51.8},{x:14.2,y:59.7},{x:14.7,y:63.1},{x:14.7,y:61.5},{x:14.8,y:54.0},{x:15.3,y:66.4},{x:16.0,y:79.8},{x:16.2,y:69.3},{x:16.2,y:81.9},{x:16.8,y:92.9},{x:17.6,y:100.1},{x:18.2,y:101.6},{x:19.8,y:123.3},{x:21.3,y:177.4}],
     interp:(a,b)=>`Each <strong>1 cm increase in length</strong> predicts about <strong>${b.toFixed(1)} g of additional weight</strong> — but look at the residual plot! The line even predicts <strong>negative weights</strong> for the smallest fish (ŷ = ${(a+b*5).toFixed(1)} g at 5 cm). A nonlinear power curve (W = aL<sup>b</sup>) fits these data properly — see Step 4.`,
     residClass:'warn',
-    residText:'PATTERN DETECTED — curved (U-shape): The smallest and largest fish are under-predicted (positive residuals) while mid-sized fish are over-predicted (negative residuals). Even with R² near 0.9, this arc proves a straight line is the wrong shape for these data. R² alone would never reveal this — only the residual plot does. Step 4 shows the fixes: a nonlinear power-curve model (W = aL^b), or a log–log regression.'
+    residText:'⚠ U-shaped curve: small and large fish sit above the line, mid-sized fish below it. A straight line is the wrong shape, even though R² is high. Fixes are in Step 4.'
   }
 ];
 
@@ -1240,7 +1265,7 @@ function buildDist(live){
         plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===0,callbacks:{title(c){const x=c[0].parsed.x;return 'Std. residual '+(x-w/2).toFixed(1)+' to '+(x+w/2).toFixed(1);},label(c){return c.parsed.y+' observation'+(c.parsed.y===1?'':'s');}}}},
         scales:{x:{...axisStyle('Standardized residual'),type:'linear',min:lo,max:hi,ticks:{stepSize:1,font:{family:'Fira Code',size:12}}},y:{...axisStyle('Count'),beginAtZero:true,ticks:{precision:0,font:{family:'Fira Code',size:12}}}}}
     });
-    note.innerHTML='Bars show how many standardized residuals fall in each range; the blue curve is what a perfectly normal distribution would look like for n = '+n+'. Expect a rough bell shape centred on 0 — small samples always look lumpy. About 95% of points should fall between −2 and +2.';
+    note.innerHTML='Bars = your residuals; blue curve = a perfect normal distribution. Look for a rough bell shape centred on 0 (small samples always look a bit lumpy).';
   }else{
     const sorted=z.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
     const pts=sorted.map((o,k)=>({x:normInv((k+1-0.375)/(n+0.25)),y:o.v}));
@@ -1255,7 +1280,7 @@ function buildDist(live){
         plugins:{legend:{display:false},tooltip:{filter:i=>i.datasetIndex===0,callbacks:{label(c){return['Theoretical z = '+c.parsed.x.toFixed(2),'Std. residual = '+c.parsed.y.toFixed(2)];}}}},
         scales:{x:{...axisStyle('Theoretical normal quantile'),min:-lim,max:lim},y:{...axisStyle('Standardized residual'),min:-lim,max:lim}}}
     });
-    note.innerHTML='Each residual is plotted against where it <em>would</em> fall if residuals were perfectly normal. Points hugging the dashed line = normal. An S-shape suggests heavy or light tails; a bow (curving away at one end) suggests skew.';
+    note.innerHTML='Points close to the dashed line = normal residuals. Points bending away at one end = skewed residuals.';
   }
 }
 
@@ -1271,7 +1296,7 @@ function updateUI(reg,ds,dg){
   document.getElementById('dsSrc').textContent=ds.src||'';
   document.getElementById('statR2').textContent=fmt(reg.r2,4);
   document.getElementById('r2bar').style.width=(reg.r2*100)+'%';
-  document.getElementById('statR2Sub').textContent=(reg.r2*100).toFixed(1)+'% of the variation in '+ds.yName+' is explained by its linear relationship with '+ds.xName+'.';
+  document.getElementById('statR2Sub').textContent=(reg.r2*100).toFixed(0)+'% of the variation in '+ds.yName+' explained';
   document.getElementById('statR').textContent=fmt(reg.r,4);
   const ar=Math.abs(reg.r),str=ar>.9?'Very strong':ar>.7?'Strong':ar>.5?'Moderate':ar>.3?'Weak':'Very weak or no';
   document.getElementById('statRSub').textContent=str+' '+(reg.r>0?'positive':reg.r<0?'negative':'')+' linear association.';
@@ -1281,15 +1306,16 @@ function updateUI(reg,ds,dg){
   document.getElementById('sseDf').textContent=reg.df;
   document.getElementById('sstDf').textContent=reg.n-1;
   document.getElementById('statSE').textContent=sig(reg.se,4);
-  document.getElementById('statSESub').textContent='Typical distance of points from the regression line, in '+ds.yUnit+'.';
+  document.getElementById('statSESub').textContent='Typical distance of a point from the line ('+ds.yUnit+')';
   document.getElementById('statP').textContent=reg.p<0.0001?'< 0.0001':fmt(reg.p,4);
   const badge=document.getElementById('pBadge');
   badge.textContent=reg.p<0.05?'p < 0.05 ✓':'not significant';
   badge.className='p-badge '+(reg.p<0.05?'p-sig':'p-ns');
-  document.getElementById('statPSub').textContent='t('+reg.df+') = '+fmt(reg.tstat,3)+'. '+(reg.p<0.05?'Strong evidence':'Not enough evidence')+' that the population slope ≠ 0.';
+  document.getElementById('statPSub').textContent='t('+reg.df+') = '+fmt(reg.tstat,2)+(reg.p<0.05?' — significant at α = 0.05':' — not significant at α = 0.05');
   const lo=reg.b-reg.t95*reg.seb,hi=reg.b+reg.t95*reg.seb;
   document.getElementById('statCI').textContent='['+sig(lo,4)+', '+sig(hi,4)+']';
-  document.getElementById('statCISub').textContent='95% confident the true slope is in this interval. It '+(lo>0||hi<0?'does NOT':'DOES')+' contain zero.';
+  document.getElementById('statCISub').textContent=(lo>0||hi<0?'does not include 0':'includes 0');
+  document.getElementById('statB').textContent=sig(reg.b,4);
   document.getElementById('statN').textContent=reg.n;
   $('qsEq').textContent='\u0177 = '+sig(reg.a,4)+(reg.b>=0?' + ':' \u2212 ')+sig(Math.abs(reg.b),4)+'\u00b7x';
   $('qsR2').textContent=reg.r2.toFixed(3);
@@ -1307,14 +1333,14 @@ function updateUI(reg,ds,dg){
 }
 
 function autoResidText(dg){
-  if(dg.perfect)return{cls:'ok',html:'All points fall exactly on the line — every residual is zero. Real biological data almost never do this; double-check the data entry.'};
+  if(dg.perfect)return{cls:'ok',html:'All points fall exactly on the line. Real biological data almost never do this — double-check the data entry.'};
   const issues=[];
-  if(dg.linBad)issues.push(`<strong>Curvature:</strong> the residuals follow a ${dg.lin.shape} pattern, so a straight line is probably the wrong shape. See <em>What to do if an assumption fails</em> in Step 4 for a nonlinear model and a transformation option.`);
-  if(dg.hetBad)issues.push(`<strong>Unequal spread:</strong> the size of the residuals ${dg.het.dir} with the fitted values (a ${dg.het.dir==='increases'?'fan opening to the right':'fan narrowing to the right'}). Predictions are less reliable where the spread is wider. Step 4 lists a model-based fix (e.g. a GLM) and a transformation option.`);
-  if(dg.outBad)issues.push(`<strong>Unusual point${dg.outliers.length>1?'s':''}:</strong> ${dg.outliers.length} observation${dg.outliers.length>1?'s are':' is'} far from the line or strongly pulling it (outlined in black). Check for data-entry errors first. Step 4 explains robust regression and sensitivity analysis.`);
-  if(dg.normBad)issues.push(`<strong>Non-normal residuals:</strong> see the distribution plot below. With large samples this matters less for the slope test.`);
-  if(!issues.length)return{cls:'ok',html:'PATTERN CHECK: No clear curve, funnel, or extreme outlier was detected — the residuals look like a random band around zero. A linear model appears reasonable for these data. Still, look at the plot yourself: do you agree?'};
-  return{cls:'warn',html:'PATTERN DETECTED — '+issues.join(' ')};
+  if(dg.linBad)issues.push(`⚠ <strong>Curve:</strong> the residuals make a ${dg.lin.shape} pattern, so a straight line is the wrong shape.`);
+  if(dg.hetBad)issues.push(`⚠ <strong>Fan shape:</strong> the spread of the residuals ${dg.het.dir} as the fitted values get larger.`);
+  if(dg.outBad)issues.push(`⚠ <strong>Outlier:</strong> ${dg.outliers.length} point${dg.outliers.length>1?'s are':' is'} far from the line (outlined in black). Check for data-entry errors.`);
+  if(dg.normBad)issues.push(`⚠ <strong>Non-normal residuals:</strong> see the histogram in Step 4.`);
+  if(!issues.length)return{cls:'ok',html:'✓ A random, even band around zero — a straight line fits these data.'};
+  return{cls:'warn',html:issues.join('<br>')+'<br>Fixes are in Step 4.'};
 }
 
 /* ================================================================
@@ -1383,13 +1409,12 @@ function renderFix(ds,reg,dg){
   const el=document.getElementById('fixBody');if(!el)return;
   if(dg.perfect){el.innerHTML='<p>No residuals to check.</p>';return;}
   const r=remedies(ds,reg,dg);
-  if(!r.list.length){el.innerHTML='<p class="fix-ok">✓ No assumption problems were detected, so no remedy is needed — the straight-line model is reasonable for these data. The table in Step 7 lists the options to use if a future dataset does fail a check.</p>';return;}
-  const outFirst=dg.outBad&&r.list.length>1?'<div class="q"><strong>Outlier plus other warnings?</strong> They can be linked in either direction. One influential point can create apparent curvature or spread, and a real curve can make the most extreme point look like an outlier. Check the point for errors, then try the curve-fixing option. If the point no longer stands out, it was the curve, not an outlier.</div>':'';
-  el.innerHTML=outFirst+(r.multi?'<div class="q"><strong>Several problems at once?</strong> Curvature, unequal spread and skew often share one cause: the errors are <em>proportional</em> to the size of y (common for body size, growth, and concentrations). A single remedy — a nonlinear or gamma-GLM model, or a log transformation — often fixes all of them together. Fix curvature first, then re-check the residuals.</div>':'')+
-    r.list.map(f=>`<div class="fix-item"><div class="fix-h">⚠ ${f.t}</div><p class="fix-what">${f.what}</p>${f.html}</div>`).join('')+
-    '<p class="fix-foot">Code shown is for R. After any change, refit the model and <strong>check the residual plot again</strong>. Back-transform predictions before reporting them in the original units, and note that a slope on a log scale describes a <em>proportional</em> change.</p>';
+  if(!r.list.length){el.innerHTML='<p class="fix-ok">✓ Nothing to fix — all checks passed. (Step 7 lists the options for future datasets.)</p>';return;}
+  const note=dg.outBad&&r.list.length>1?'<p class="fix-foot" style="font-style:normal;margin:0 0 .6rem">Tip: an outlier and a curve can look like each other. Check the outlier for errors first, then try the curve fix — if the point no longer stands out, the curve was the real problem.</p>':
+    r.multi?'<p class="fix-foot" style="font-style:normal;margin:0 0 .6rem">Tip: several problems together often share one cause, so one fix may solve them all. Fix the curve first, then re-check.</p>':'';
+  el.innerHTML=note+r.list.map((f,i)=>`<details class="fix-item"${i===0?' open':''}><summary>⚠ ${f.t} <span>— show 2 ways to fix it</span></summary><div class="fix-inner"><p class="fix-what">${f.what}</p>${f.html}</div></details>`).join('')+
+    '<p class="fix-foot">Code is for R. After any fix, refit and check the residual plot again.</p>';
 }
-
 function renderDiag(ds,dg){
   const L=[];
   const item=(cls,t,d)=>L.push(`<li class="diag-item"><div class="diag-ico ${cls}">${cls==='ok'?'✓':cls==='warn'?'!':'i'}</div><div><div class="diag-t">${t}</div><div class="diag-d">${d}</div></div></li>`);
@@ -1417,47 +1442,25 @@ function renderDiag(ds,dg){
    GUIDED WALKTHROUGH
    ================================================================ */
 const STEPS=[
-  {t:'1 · Look at the data',target:'cardScatter',
-   html:(R,D,G)=>{
-     const xs=D.data.map(d=>d.x),ys=D.data.map(d=>d.y);
-     return `<p>Before calculating anything, <strong>look at the scatter plot</strong>. You have <strong>n = ${R.n}</strong> paired observations, with ${esc(D.xName)} ranging from ${Math.min(...xs)} to ${Math.max(...xs)} ${esc(D.xUnit)} and ${esc(D.yName)} from ${Math.min(...ys)} to ${Math.max(...ys)} ${esc(D.yUnit)}.</p>
-     <div class="q"><strong>Ask yourself:</strong> Does ${esc(D.yName)} tend to go up or down as ${esc(D.xName)} increases? Does the cloud of points look roughly like a straight band, or does it bend? Are there any points far away from the rest?</div>`;}},
-  {t:'2 · Fit the least-squares line',target:'cardEq',
-   html:(R,D,G)=>{
-     const xs=D.data.map(d=>d.x),zeroIn=Math.min(...xs)<=0&&Math.max(...xs)>=0;
-     return `<p>Least squares chooses the line that makes the <em>sum of squared residuals</em> as small as possible:</p>
-     <p style="text-align:center"><code>ŷ = ${sig(R.a,5)} ${R.b>=0?'+':'−'} ${sig(Math.abs(R.b),5)}·x</code></p>
-     <p><strong>Slope (b = ${sig(R.b,4)}):</strong> for each additional 1 ${esc(D.xUnit)} of ${esc(D.xName)}, predicted ${esc(D.yName)} ${R.b>=0?'increases':'decreases'} by ${sig(Math.abs(R.b),4)} ${esc(D.yUnit)}.</p>
-     <p><strong>Intercept (a = ${sig(R.a,4)}):</strong> the predicted ${esc(D.yName)} when ${esc(D.xName)} = 0. ${zeroIn?'Zero is inside your data range, so this has a real interpretation.':'Zero is <em>outside</em> your data range, so the intercept is an extrapolation and usually has no biological meaning.'}</p>`;}},
-  {t:'3 · Calculate the residuals',target:'cardScatter',action:()=>setResid(true),
-   html:(R,D,G)=>{
+  {html:(R,D,G)=>{
      let mi=0;R.resid.forEach((e,i)=>{if(Math.abs(e)>Math.abs(R.resid[mi]))mi=i;});
-     const pos=R.resid.filter(e=>e>0).length;
-     return `<p><strong>Residuals.</strong> Each red segment on the scatter plot is a <strong>residual</strong>, <code>e = y − ŷ</code>: how far the observed value is from the line's prediction.</p>
-     <p>${pos} points lie above the line (positive residuals) and ${R.n-pos} below. The largest residual belongs to the point ${esc(ptLabel(D,mi))}: the line predicted ${sig(R.yhat[mi],4)} but the observed value was ${D.data[mi].y}, so <code>e = ${sig(R.resid[mi],3)}</code>.</p>
-     <div class="q"><strong>Did you know?</strong> Least-squares residuals always add up to exactly zero — the line is balanced between the points above and below it.</div>`;}},
-  {t:'4 · Partition the variation (R²)',target:'cardR2',action:()=>setMean(true),
-   html:(R,D,G)=>`<p>The dashed gold line is the mean, <code>ȳ = ${sig(R.ybar,4)}</code>. If we ignored x entirely, ȳ would be our best guess for every point.</p>
-     <p><strong>SST = ${sig(R.SST,5)}</strong> is the total squared distance of points from ȳ. The regression line explains <strong>SSR = ${sig(R.SSR,5)}</strong> of it, leaving <strong>SSE = ${sig(R.SSE,5)}</strong> unexplained.</p>
-     <p><code>R² = SSR ÷ SST = ${R.r2.toFixed(3)}</code> — the line accounts for <strong>${(R.r2*100).toFixed(1)}%</strong> of the variation in ${esc(D.yName)}. Click different points on the scatter plot in Step 1 to see how each one splits into explained and unexplained parts.</p>`},
-  {t:'5 · Check the assumptions',target:'cardResid',
-   html:(R,D,G)=>{
-     const probs=[G.linBad&&'curvature',G.hetBad&&'unequal spread',G.normBad&&'non-normal residuals',G.outBad&&'unusual points'].filter(Boolean);
-     return `<p>A regression is only trustworthy if its assumptions are reasonable. Your main tools are the <strong>residual plot</strong> in Step 1 and the <strong>distribution of residuals</strong> below. The <em>Assumption Checks</em> panel summarises formal tests.</p>
-     <p>Look for: (1) <strong>Linearity</strong> — no curve; (2) <strong>Constant variance</strong> — no funnel; (3) <strong>Normality</strong> — a rough bell shape / points near the Q–Q line; (4) <strong>Independence</strong> — a design question; (5) no extreme <strong>outliers</strong>.</p>
-     <p>${G.perfect?'All residuals are zero — check your data.':probs.length?`<strong style="color:var(--red)">Possible problems detected: ${probs.join(', ')}.</strong> Read the notes under the residual plot and in the Assumption Checks panel, then see <em>What to do if an assumption fails</em> below for a model-based option and a transformation option.`:'<strong style="color:var(--forest-mid)">No assumption problems were detected.</strong> Look at the plots yourself to confirm.'}</p>`;}},
-  {t:'6 · Test the slope',target:'cardStats',
-   html:(R,D,G)=>{
-     const lo=R.b-R.t95*R.seb,hi=R.b+R.t95*R.seb,bad=G.linBad||G.hetBad||G.outBad;
-     return `<p><strong>Hypotheses:</strong> H₀: β = 0 (no linear relationship in the population) vs. Hₐ: β ≠ 0.</p>
-     <p><code>t = b ÷ SE(b) = ${sig(R.b,4)} ÷ ${sig(R.seb,4)} = ${R.tstat.toFixed(2)}</code> with ${R.df} degrees of freedom (n − 2), giving <strong>p ${pStr(R.p)}</strong>.</p>
-     <p>${R.p<0.05?'Because p < 0.05, we <strong>reject H₀</strong>: there is evidence of a linear relationship.':'Because p ≥ 0.05, we <strong>fail to reject H₀</strong>: these data don’t provide convincing evidence of a linear relationship.'} The 95% confidence interval for the slope is <strong>[${sig(lo,4)}, ${sig(hi,4)}]</strong>, which ${lo>0||hi<0?'does not include':'includes'} zero.</p>
-     ${bad?'<div class="q"><strong>Caution:</strong> the assumption checks flagged a problem, so this p-value and interval may not be accurate. Step 4 lists a model-based option (nonlinear, GLM, nonparametric or robust) and a transformation option that would give a more trustworthy test.</div>':''}`;}},
-  {t:'7 · Write your conclusion',target:'writeBox',
-   html:(R,D,G)=>`<p>A results sentence in the style of a scientific paper:</p>
-     <div class="writeup" id="writeup">${writeUp(R,D,G)}</div>
-     <button class="btn ghost" type="button" onclick="copyWriteup(this)">Copy text</button>
-     <div class="q" style="margin-top:.7rem"><strong>Remember:</strong> regression shows association, not causation — unless x was experimentally manipulated. And never use the line to predict outside the range of x you measured.</div>`}
+     return `<p><strong>① Scatter plot:</strong> each dot is one observation. The green line is the best-fit (least-squares) line. Red segments are the <strong>residuals</strong> — how far each point is from the line (<code>residual = y − ŷ</code>).</p>
+     <p><strong>② Residual plot:</strong> the same residuals with the line laid flat at zero, so patterns are easier to see. <strong>Good:</strong> a random, even band around zero. <strong>Problem:</strong> a curve, a fan, or one point far from the rest.</p>
+     <p>Largest residual: the point ${esc(ptLabel(D,mi))}, which is ${sig(Math.abs(R.resid[mi]),3)} ${esc(D.yUnit)} ${R.resid[mi]>0?'above':'below'} the line. Click a point in either plot to highlight it in both.</p>`;}},
+  {html:(R,D,G)=>{
+     const xs=D.data.map(d=>d.x),zeroIn=Math.min(...xs)<=0&&Math.max(...xs)>=0;
+     return `<p><strong>Slope (b = ${sig(R.b,4)}):</strong> how much predicted ${esc(D.yName)} changes for each 1 ${esc(D.xUnit)} increase in ${esc(D.xName)}.</p>
+     <p><strong>Intercept (a = ${sig(R.a,4)}):</strong> predicted ${esc(D.yName)} when ${esc(D.xName)} = 0. ${zeroIn?'0 is inside your data, so this can be interpreted.':'0 is <em>outside</em> your data, so don’t interpret it biologically (extrapolation).'}</p>
+     <p>Only use the line to predict within the range of x you measured.</p>`;}},
+  null,
+  {html:(R,D,G)=>`<p>Linear regression assumes:</p><ol style="margin:0 0 .5rem 1.2rem"><li><strong>Linearity</strong> — no curve in the residual plot (Step 1).</li><li><strong>Equal spread</strong> — no fan shape in the residual plot.</li><li><strong>Normal residuals</strong> — a rough bell shape in the histogram, or points near the line in the Q–Q plot.</li><li><strong>Independence</strong> — each observation is from a separate individual or trial (a study-design question).</li></ol><p>Also watch for <strong>outliers</strong>. If a check fails, open the matching item in <em>What to do if an assumption fails</em>.</p>`},
+  {html:(R,D,G)=>{
+     const bad=G.linBad||G.hetBad||G.outBad;
+     return `<p><strong>The question:</strong> is the true slope different from zero? (H₀: slope = 0, meaning x does not predict y.)</p>
+     <p>The test uses <code>t = b ÷ SE(b) = ${R.tstat.toFixed(2)}</code> with ${R.df} degrees of freedom, giving <strong>p ${pStr(R.p)}</strong>. ${R.p<0.05?'Because p < 0.05, the slope is <strong>significant</strong>.':'Because p ≥ 0.05, the slope is <strong>not significant</strong>.'}</p>
+     <p><strong>95% CI:</strong> the range of plausible values for the true slope. If it doesn’t include 0, the slope is significant.</p>
+     <p><strong>R² vs. r:</strong> r (−1 to 1) gives the direction and strength of the linear relationship; R² = r² is the share of variation explained.</p>
+     ${bad?'<div class="q"><strong>Caution:</strong> an assumption check failed (Step 4), so this p-value may not be trustworthy.</div>':''}`;}},
 ];
 function writeUp(R,D,G){
   const lo=R.b-R.t95*R.seb,hi=R.b+R.t95*R.seb;
@@ -1477,11 +1480,25 @@ function fallbackCopy(t,done){const ta=document.createElement('textarea');ta.val
 function renderWalk(){
   if(!currentReg)return;
   const R_=currentReg,D=currentDs,G=currentDiag;
-  const g=['<p><strong>Two views of the same data.</strong> &#9312; shows y vs. x with the fitted line. &#9313; is the residual plot: it tilts the line flat onto zero so each point’s distance from the line is easy to see. Curves, fans and outliers that are hard to spot in &#9312; jump out in &#9313;. Click a point in either plot to highlight it in both.</p>'+STEPS[0].html(R_,D,G)+STEPS[2].html(R_,D,G),STEPS[1].html(R_,D,G),STEPS[3].html(R_,D,G),STEPS[4].html(R_,D,G),STEPS[5].html(R_,D,G),
-    '<p>Pull everything together into a results sentence, the way it would appear in a lab report or scientific paper. The sentence below updates automatically for whichever dataset is loaded.</p>',
-    '<p>Use these four simulated examples to practise recognising common residual-plot patterns. Compare them with the residual plot in Step 1.</p>'];
-  g.forEach((h,i)=>{const el=document.getElementById('guide'+(i+1));if(el)el.innerHTML=h;});
-  document.getElementById('writeBox').innerHTML=STEPS[6].html(R_,D,G);
+  [1,2,4,5].forEach(i=>{const el=document.getElementById('guide'+i);if(el&&STEPS[i-1])el.innerHTML=STEPS[i-1].html(R_,D,G);});
+  // takeaways
+  const probs=[G.linBad&&'a curve',G.hetBad&&'a fan shape (unequal spread)',G.normBad&&'non-normal residuals',G.outBad&&'an outlier'].filter(Boolean);
+  const dir=R_.b>0?'increase':'decrease';
+  const resV=G.perfect?'All points sit exactly on the line.':(G.linBad||G.hetBad||G.outBad)?`<span class="warn">⚠ The residuals show a pattern</span> — see Step 4.`:'<span class="ok">✓ The residuals look like a random band</span> — a straight line fits.';
+  $('take1').innerHTML=`${cap(esc(D.yName))} tends to ${dir} as ${esc(D.xName)} increases. ${resV}`;
+  $('take2').innerHTML=`Use this equation to predict ${esc(D.yName)} from ${esc(D.xName)}.`;
+  $('take3').innerHTML=`The line explains <strong>${(R_.r2*100).toFixed(0)}%</strong> of the variation in ${esc(D.yName)} (R² = ${R_.r2.toFixed(2)}).`;
+  $('take4').innerHTML=G.perfect?'No residuals to check.':probs.length?`<span class="warn">⚠ Problem${probs.length>1?'s':''} found: ${probs.join(', ')}.</span> Open the fix below.`:'<span class="ok">✓ No assumption problems found.</span>';
+  $('take5').innerHTML=R_.p<0.05?`<span class="ok">✓ Yes</span> — the slope is significantly different from zero (p ${pStr(R_.p)}).`:`<span class="warn">No</span> — the slope is not significantly different from zero (p ${pStr(R_.p)}).`;
+  $('take6').innerHTML='A results sentence you can adapt for a lab report.';
+  $('take7').innerHTML='Open a section below when you need it.';
+  // R2 card numbers
+  $('r2T').textContent='SST = '+sig(R_.SST,5);$('r2E').textContent='SSE = '+sig(R_.SSE,5);$('r2R').textContent='SSR = '+sig(R_.SSR,5);
+  const pct=(R_.r2*100).toFixed(0);
+  $('r2Plain').innerHTML=`<strong>R² = ${R_.r2.toFixed(2)}:</strong> the line explains <strong>${pct}%</strong> of the variation in ${esc(D.yName)}. The other ${100-pct}% comes from things not in the model — other variables, natural differences between individuals, and measurement error.`;
+  document.getElementById('writeBox').innerHTML=`<div class="writeup" id="writeup">${writeUp(R_,D,G)}</div>
+    <button class="btn ghost" type="button" onclick="copyWriteup(this)">Copy text</button>
+    <div class="q" style="margin-top:.8rem"><strong>Can I say x <em>causes</em> y?</strong> We use regression when we have a reason to think x influences y (x = predictor, y = response). But the regression itself can’t prove cause and effect — <strong>that depends on how the data were collected</strong>.<br>• <strong>Experiment</strong> (you set x and control everything else, like pull length in the rubber band lab): a significant slope is good evidence that x causes the change in y.<br>• <strong>Observational study</strong> (you just measure both, like hand span and height): a significant slope shows an association, which could be caused by a third variable.</div>`;
 }
 function setResid(v){showResid=v;document.getElementById('chkResid').checked=v;if(scChart){scChart._showResid=v;scChart.update('none');}}
 function setMean(v){showMean=v;document.getElementById('chkMean').checked=v;if(scChart){scChart._showMean=v;scChart.update('none');}}
@@ -1888,6 +1905,7 @@ $('aboutGo').addEventListener('click',closeAbout);
 $('aboutModal').addEventListener('click',e=>{if(e.target===$('aboutModal'))closeAbout();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('aboutModal').hidden)closeAbout();});
 
+document.getElementById('r2Details').addEventListener('toggle',()=>{if(currentReg)drawR2Canvas(currentReg,currentDs,r2SelectedPt);});
 restoreState();
 selectTab('0');
 markSec();

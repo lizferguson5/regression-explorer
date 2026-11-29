@@ -44,14 +44,14 @@ The three example datasets are **simulated** from published biological relations
 
 - **Dataset tabs** across the top switch between the examples, the Simulator, and Upload Your Class Data.
 - **The panel on the right** holds the controls for whichever tab is open — the dataset description, the simulator sliders, or the class-data form — plus a live summary (equation, R², p-value, n, and any assumption warnings). Students change something on the right and watch the plots on the left respond.
-- **The analysis runs down the page in 7 numbered steps.** Each step has a "What to look for" guide written with the live numbers, and a **Next** button that scrolls to the following step:
+- **The analysis runs down the page in 7 numbered steps.** Each step opens with a one-line takeaway written with the live numbers, keeps extra detail in **expandable sections** (such as "Explain this step" and "More statistics"), and ends with a **Next** button that scrolls to the following step:
   1. Data & residuals — scatter plot and residual plot side by side
-  2. The regression equation
-  3. Partitioning variation (R²)
-  4. Checking the assumptions — and what to do if one fails
-  5. Model statistics and the slope test
-  6. Writing a conclusion — a journal-style results sentence students can copy
-  7. Reference guide to residual-plot patterns
+  2. The regression line — the equation and what the slope and intercept mean
+  3. How much does the line explain? — a plain-language explanation of R²
+  4. Check the assumptions — and what to do if one fails
+  5. Is the slope significant? — slope, 95% CI, p-value, R² and r
+  6. Write your conclusion — a journal-style results sentence, plus when you can (and can't) claim cause and effect
+  7. Reference — residual-plot examples and a table of fixes
 - **An About pop-up** introduces the tool on a student's first visit and can be reopened any time from the ⓘ button.
 
 ---
@@ -98,22 +98,23 @@ Click **Load example** to see a sample hand-span vs. height class dataset.
 
 **Play with the Simulator.** Drag the noise slider and watch R² fall while the true slope stays the same. Add curvature or a fan and see how quickly the residual plot reveals it. Add an outlier far beyond the x range and watch it drag the fitted line away from the true one.
 
-**Try your own data.** Have students measure something (hand span vs. height, leaf length vs. width, body mass vs. wingspan), upload it, and work through the seven steps.
+**Try your own data.** Run the rubber band lab in the worksheet, or have students measure something else (hand span vs. height, leaf length vs. width), upload it, and work through the seven steps.
 
 ---
 
-## Classroom Worksheet
+## Classroom Worksheet: Correlation & Regression Lab
 
-A ready-to-use **[student worksheet](worksheets/BioReg_Student_Worksheet.docx)** (Word, 4 pages) guides students through the tool with eight short questions — two for each example dataset and two using the Simulator. Each question gives exact click-by-click steps, a small table to record values, and a simple question to answer from the results. It is designed for introductory biology students and takes about 30–40 minutes.
+A ready-to-use **[student worksheet](worksheets/BioReg_Student_Worksheet.docx)** (Word, 6 pages) combines a hands-on **rubber band launch lab** with the Regression Explorer. It has ten short questions. Each one gives exact click-by-click steps, a small table to record values, and a simple question to answer. It is written for introductory biology students.
 
-| Part | Questions | Concept |
+| Part | Questions | What students do |
 |---|---|---|
-| Cricket Chirps | 1–2 | Reading a good residual plot; interpreting the slope |
-| Plant Growth | 3–4 | Spotting unequal spread; choosing a remedy |
-| Fish Allometry | 5–6 | Why a high R² isn't enough; impossible predictions |
-| Simulator | 7–8 | How noise affects R²; how one outlier can change the slope |
+| A · Rubber Band Lab | 1–2 | Launch two rubber bands at five pull lengths. Calculate the correlation (r) in Excel or Google Sheets; if it is moderate to strong, upload the data to the Explorer, then screenshot and interpret the regression — including whether this experiment supports cause and effect |
+| B · Example Datasets | 3–8 | Read a good residual plot; interpret the slope; spot unequal spread and choose a fix; see why a high R² isn't enough |
+| C · Simulator | 9–10 | See how noise affects R² but not the slope, and how one outlier can change the slope |
 
-The worksheet is an editable Word file, so you can adapt questions to your course. An **answer key** with the expected values is available to instructors on request. Every student sees the same numbers, because the example datasets are fixed and the Simulator scenario buttons always load the same sample.
+**Time:** about 35 minutes for the lab and Questions 1–2, plus about 30 minutes for Questions 3–10. **Materials for the lab:** rubber bands of two sizes, a ruler, a tape measure, masking tape, and safety glasses.
+
+The worksheet is an editable Word file, so you can adapt it to your course. An **answer key** and a **Canvas-ready version** (each question in a copy-and-paste box) are available to instructors on request. Every student sees the same numbers in Parts B and C, because the example datasets are fixed and the Simulator scenario buttons always load the same sample.
 
 ---
 
